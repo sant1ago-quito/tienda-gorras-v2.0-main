@@ -1,0 +1,110 @@
+MANUAL DE USUARIO - TIENDA DE GORRAS
+
+1. INTRODUCCIÓN
+Este manual explica cómo usar el sistema de facturación y gestión de inventario para la tienda de gorras. El software funciona como una aplicación web en modo offline-first y permite emitir facturas, controlar productos y sincronizar con Hacienda cuando hay conexión.
+
+2. REQUISITOS BÁSICOS
+- Navegador moderno (Chrome, Edge, Firefox)
+- Backend ejecutándose en http://localhost:5000
+- Frontend ejecutándose en http://localhost:3000
+- Conexión local entre frontend y backend
+
+3. ACCESO A LA APLICACIÓN
+1. Abre el navegador.
+2. Ingresa a http://localhost:3000.
+3. No hay autenticación de usuarios en esta versión, por lo que la aplicación carga directamente.
+
+4. INTERFAZ PRINCIPAL
+La aplicación presenta las siguientes secciones:
+- Inventario
+- Nueva factura
+- Historial de facturas
+- Cola de envío
+- Estado de la conexión
+
+5. GESTIÓN DE INVENTARIO
+5.1 Agregar un producto
+1. Ve a la sección "Inventario".
+2. Completa los campos del formulario:
+   - SKU: código único del producto.
+   - Nombre: nombre descriptivo.
+   - Categoría: tipo de producto.
+   - Precio unitario.
+   - Stock inicial.
+   - Stock mínimo.
+3. Haz clic en "Agregar Producto".
+
+5.2 Revisar el inventario
+- La lista muestra los productos existentes, su stock actual y el estado.
+- El sistema usa el stock mínimo para alertas de inventario bajo.
+
+5.3 Editar o ajustar stock
+- En esta versión, la edición de productos se realiza desde la interfaz o vía API.
+- Asegúrate de modificar solo cuando sea necesario para evitar inconsistencias.
+
+6. CREAR UNA FACTURA
+6.1 Preparar la factura
+1. Ve a la sección "Nueva factura".
+2. Ingresa los datos del cliente:
+   - Nombre del cliente.
+   - NIT/DUI (opcional).
+3. Selecciona el método de pago (por ejemplo, efectivo).
+
+6.2 Agregar productos a la factura
+1. Selecciona el producto del inventario.
+2. Indica la talla y el color si aplica.
+3. Ingresa la cantidad.
+4. Verifica el precio unitario y el subtotal.
+5. Haz clic en "Agregar" para incluir el producto en la factura.
+
+6.3 Emitir la factura
+1. Revisa el total de la factura.
+2. Haz clic en "Emitir Factura".
+3. El sistema asignará automáticamente un número correlativo.
+4. La factura se guarda en la base de datos local y se añade a la cola de envío.
+
+7. HISTORIAL DE FACTURAS
+7.1 Consultar facturas
+- Ve a la sección "Historial".
+- Las facturas aparecen con su estado actual:
+  - PENDIENTE: aún no se ha enviado a Hacienda.
+  - ENVIADA: ya se sincronizó.
+  - ERROR: hubo un problema en el envío.
+
+7.2 Descargar factura en PDF
+- Desde el historial, selecciona la opción de descarga o ver PDF.
+- El sistema genera un archivo PDF con los datos de la factura.
+
+8. COLA DE ENVÍO
+8.1 Qué muestra la cola
+- Número de facturas pendientes.
+- Facturas enviadas.
+- Facturas en error.
+
+8.2 Funcionamiento
+- Cada factura emitida se guarda en una cola FIFO.
+- Cuando hay conexión a Internet, el sistema intenta enviar las facturas en orden.
+- Si falla un envío, permanece en estado de error hasta corregirse.
+
+9. FUNCIONAMIENTO OFFLINE
+9.1 Uso sin Internet
+- Puedes seguir emitiendo facturas y actualizando inventario sin conexión.
+- Los datos se almacenan localmente.
+
+9.2 Reconexion y sincronización
+- Cuando la conexión regresa, la aplicación detecta la red y sincroniza automáticamente.
+- La cola envía las facturas pendientes en orden.
+
+10. SOLUCIÓN DE PROBLEMAS
+- Si el frontend no carga, verifica que el backend esté en http://localhost:5000.
+- Si no puedes emitir facturas, revisa el inventario y el stock disponible.
+- Si la factura queda en estado de error, revisa la sección "Cola de envío" y reinicia el backend si es necesario.
+
+11. RECOMENDACIONES
+- Mantén actualizados los productos y sus existencias.
+- Emite una factura por cada venta.
+- Realiza consultas periódicas del estado de la cola.
+- Haz copias de seguridad del archivo SQLite si es necesario.
+
+12. CONTACTO
+Para soporte o consulta técnica, usa la documentación del desarrollador.

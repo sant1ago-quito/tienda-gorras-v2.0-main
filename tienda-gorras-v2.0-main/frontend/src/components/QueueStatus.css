@@ -1,0 +1,161 @@
+.queue-status {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.queue-status h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  color: white;
+}
+
+.stat-card.pending {
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+}
+
+.stat-card.sent {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+}
+
+.stat-card.error {
+  background: linear-gradient(135deg, #f44336, #e53935);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.queue-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.queue-item {
+  border-left: 4px solid #999;
+  padding: 15px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}
+
+.queue-item.status-pendiente {
+  border-left-color: #ffc107;
+  background-color: #fffbf0;
+}
+
+.queue-item.status-enviada {
+  border-left-color: #4CAF50;
+  background-color: #f0f8f5;
+}
+
+.queue-item.status-error {
+  border-left-color: #f44336;
+  background-color: #fff0f0;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.fiscal-number {
+  font-weight: 600;
+  color: #333;
+  font-size: 15px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: white;
+}
+
+.status-badge.status-pendiente {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.status-enviada {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.status-error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.item-body {
+  font-size: 13px;
+  color: #666;
+}
+
+.item-body p {
+  margin: 5px 0;
+}
+
+.error-msg {
+  color: #c62828;
+  font-weight: 500;
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #ffebee;
+  border-radius: 3px;
+}
+
+.btn-refresh {
+  padding: 10px 20px;
+  background-color: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn-refresh:hover {
+  background-color: #764ba2;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

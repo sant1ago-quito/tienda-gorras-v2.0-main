@@ -1,0 +1,401 @@
+.cashier-dashboard {
+  min-height: 100vh;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.cashier-header {
+  background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+  color: white;
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.cashier-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.cashier-header p {
+  margin: 8px 0 0;
+  max-width: 580px;
+  opacity: 0.92;
+}
+
+.cashier-actions {
+  display: flex;
+  align-items: center;
+}
+
+.cashier-main {
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: 2.1fr 0.95fr;
+  gap: 24px;
+}
+
+.pos-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pos-topbar {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+}
+
+.search-group,
+.sku-group,
+.checkout-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-weight: 600;
+  color: #374151;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  outline: none;
+  background: white;
+  color: #111827;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #f97316;
+}
+
+.sku-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.sku-input-row button,
+.add-product-btn,
+.submit-btn,
+.clear-btn,
+.remove-item-btn,
+.logout-btn {
+  cursor: pointer;
+}
+
+.sku-input-row button,
+.add-product-btn,
+.submit-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #f97316;
+  color: white;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sku-input-row button:hover,
+.add-product-btn:hover,
+.submit-btn:hover {
+  transform: translateY(-1px);
+  background: #ea580c;
+}
+
+.product-list {
+  background: white;
+  border-radius: 24px;
+  padding: 20px;
+  min-height: 560px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-sku {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.product-stock {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: #065f46;
+  background: #dcfce7;
+}
+
+.product-stock.low-stock {
+  color: #981b1b;
+  background: #fee2e2;
+}
+
+.product-card h3 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.product-category {
+  color: #6b7280;
+  font-size: 0.92rem;
+}
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.product-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+}
+
+.cart-header h2 {
+  margin: 0;
+}
+
+.cart-header p {
+  color: #6b7280;
+}
+
+.cart-items,
+.checkout-panel {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 1.2fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-meta {
+  display: grid;
+  gap: 6px;
+}
+
+.cart-item-meta strong {
+  font-size: 1rem;
+}
+
+.cart-item-meta span {
+  display: block;
+  color: #6b7280;
+  font-size: 0.92rem;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-item-controls button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: white;
+  color: #111827;
+  font-size: 1.1rem;
+}
+
+.cart-item-controls input {
+  width: 56px;
+  text-align: center;
+}
+
+.cart-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.cart-item-right span {
+  font-weight: 700;
+}
+
+.remove-item-btn {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-size: 1rem;
+}
+
+.checkout-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sale-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  color: #374151;
+}
+
+.summary-row.total {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.message {
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.message.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.message.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.invoice-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  background: #fafafa;
+}
+
+.submit-btn,
+.clear-btn,
+.logout-btn {
+  width: 100%;
+  border-radius: 14px;
+  border: none;
+  padding: 14px 16px;
+  font-weight: 700;
+}
+
+.submit-btn {
+  background: #10b981;
+  color: white;
+}
+
+.submit-btn:hover {
+  background: #059669;
+}
+
+.clear-btn {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.clear-btn:hover {
+  background: #e5e7eb;
+}
+
+.logout-btn {
+  padding: 12px 22px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+.logout-btn:hover {
+  background: white;
+  color: #f97316;
+}
+
+.empty-state,
+.empty-cart {
+  padding: 32px;
+  text-align: center;
+  color: #6b7280;
+}
+
+@media (max-width: 1180px) {
+  .cashier-main {
+    grid-template-columns: 1fr;
+  }
+
+  .pos-topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .cashier-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cashier-main {
+    padding: 18px;
+  }
+}

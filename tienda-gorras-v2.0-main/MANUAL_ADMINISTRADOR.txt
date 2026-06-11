@@ -1,0 +1,94 @@
+MANUAL DE ADMINISTRADOR - TIENDA DE GORRAS
+
+1. INTRODUCCIÓN
+Este manual describe la instalación, configuración y mantenimiento del sistema de facturación offline-first para tienda de gorras.
+
+2. ESTRUCTURA DEL PROYECTO
+- backend/: servidor Node.js con Express y SQLite.
+- frontend/: aplicación React PWA.
+- data/: base de datos SQLite local (`tienda.db`).
+
+3. REQUISITOS DEL SISTEMA
+- Node.js 18+.
+- npm 9+.
+- Windows, Linux o macOS.
+- Navegador moderno para el frontend.
+
+4. INSTALACIÓN
+4.1 Backend
+1. Abre una terminal.
+2. `cd backend`
+3. `npm install`
+4. Copia el archivo de ejemplo: `cp .env.example .env` (o crea `.env`).
+5. Configura las variables en `.env`:
+   - `PORT=5000`
+   - `SQLITE_DB_PATH=./data/tienda.db`
+   - `SEND_QUEUE_INTERVAL=5000`
+   - `RETRY_MAX_ATTEMPTS=5`
+   - `RETRY_BACKOFF_MS=2000`
+
+4.2 Frontend
+1. Abre otra terminal.
+2. `cd frontend`
+3. `npm install`
+
+5. EJECUCIÓN
+5.1 Iniciar backend
+- `cd backend`
+- `npm start`
+- El servidor quedará expuesto en `http://localhost:5000`.
+
+5.2 Iniciar frontend
+- `cd frontend`
+- `npm start`
+- Abre `http://localhost:3000`.
+
+6. CONFIGURACIÓN ADICIONAL
+- `backend/routes/` contiene los endpoints API.
+- `backend/services/` contiene la lógica de facturación, numeración, cola y auditoría.
+- `frontend/src/components/` contiene los componentes de UI.
+- `frontend/public/service-worker.js` gestiona el cache offline.
+
+7. BASE DE DATOS
+7.1 Inicializar SQLite
+- Al iniciar el backend, la base de datos SQLite se crea si no existe.
+- Archivo principal: `backend/data/tienda.db`.
+
+7.2 Hacer copia de seguridad
+- Copia el archivo `backend/data/tienda.db` a una ubicación segura.
+- Realiza respaldos periódicos antes de cambios importantes.
+
+8. MANTENIMIENTO
+8.1 Actualizar dependencias
+- Backend: `cd backend && npm update`
+- Frontend: `cd frontend && npm update`
+
+8.2 Reiniciar la aplicación
+- Detén los procesos de backend y frontend.
+- Inicia nuevamente usando `npm start` en cada carpeta.
+
+8.3 Ver logs
+- El backend imprime información de arranque y operaciones en la terminal.
+- Observa errores de sincronización y envío de facturas.
+
+9. DEPURACIÓN
+- Si el backend no arranca, verifica la sintaxis del archivo `.env`.
+- Si el frontend no encuentra la API, confirma que `proxy` en `frontend/package.json` es `http://localhost:5000`.
+- Si la cola no procesa, revisa que `SEND_QUEUE_INTERVAL` esté configurado y que el backend pueda conectarse a la base de datos.
+
+10. DESPLIEGUE
+- En producción, usa un servidor Node.js para el backend y un servidor estático para el frontend.
+- Asegura que el backend tenga permisos de escritura en el archivo SQLite.
+- Para un despliegue real, implementa HTTPS y protección de acceso.
+
+11. NOTAS IMPORTANTES
+- No se permite eliminar facturas emitidas desde la interfaz de usuario.
+- Las facturas se numeran correlativamente desde el backend.
+- La cola FIFO garantiza que las facturas se envían en orden.
+
+12. FUTURAS MEJORAS
+- Integración real con Hacienda.
+- Firma digital y .p12.
+- Autenticación de usuarios.
+- Reportes y análisis de ventas.
+- Soporte para impresoras térmicas.
